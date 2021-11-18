@@ -99,4 +99,42 @@ Options -Indexes <br>
 </Directory> <br>
 
 
+Ative a nova configuração no Apache.
+
+```bash
+# a2enconf glpi
+```
+
+instale alguns pacotes necessarios
+
+```bash
+# apt-get install php7.4-intl
+# apt-get install php-cas
+# apt-get install php-zip
+# apt-get install php-bz2
+# apt-get install php-ldap
+```
+
+Reinicie o serviço Apache.
+
+```bash
+# service apache2 stop
+# service apache2 start
+```
+
+Abra o seu navegador e digite o endereço IP do seu servidor /glpi
+
+Em nosso exemplo, o seguinte URL foi inserido no navegador:
+
+> http://192.168.0.10/glpi
+
+> obs - No console do Linux, exclua o arquivo de instalação do GLPI.
+{.is-warning}
+
+```bash
+# rm /var/www/html/glpi/install/install.php
+```
+
+> (usuario padrao - user: glpi pass: glpi|)
+
 
