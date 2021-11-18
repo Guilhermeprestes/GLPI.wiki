@@ -55,6 +55,50 @@ post_max_size = 32M <br>
 max_input_time = 60 <br>
 max_input_vars = 4440 <br>
 
+Você também deve reiniciar o apache manualmente e verificar o status do serviço.
+
+```bash
+# service apache2 stop
+# service apache2 start
+# service apache2 status
+```
+
+## INSTALAÇÃO DO GLPI
+se os seguintes comandos para baixar o pacote GLPI.
+
+```bash
+# wget https://github.com/glpi-project/glpi/releases/download/9.5.5/glpi-9.5.5.tgz
+# tar -zxvf glpi-9.5.5.tgz
+# ls glpi glpi-9.5.5.tgz
+```
+Mova todos os arquivos GLPI para o diretório raiz da sua instalação do Apache.
+Defina a permissão de arquivo correta em todos os arquivos movidos.
+
+```bash
+# mkdir /var/www/html/glpi
+# mv glpi/* /var/www/html/glpi
+# chown www-data.www-data /var/www/html/glpi/* -R
+```
+
+
+Crie um arquivo de configuração do Apache chamado `glpi.conf`
+
+```bash
+# vim /etc/apache2/conf-available/glpi.conf
+```
+Copie e cole as seguintes irformações
+
+<Directory /var/www/html/glpi>
+AllowOverride All
+</Directory>
+
+<Directory /var/www/html/glpi/config>
+Options -Indexes
+</Directory>
+
+<Directory /var/www/html/glpi/files>
+Options -Indexes
+</Directory>
 
 
 
