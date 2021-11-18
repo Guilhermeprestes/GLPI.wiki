@@ -28,9 +28,33 @@ No console do Linux, use os seguintes comandos para instalar os pacotes necessá
 # apt-get install php-json php-gd php-curl php-mysql php-mbstring
 # apt-get install php-xml php-cli php-imap php-ldap php-xmlrpc php-apcu
 ```
-```bash
 
+Agora, você deve encontrar a localização do arquivo php.ini em seu sistema.
+Depois de encontrar, você precisa editar o arquivo php.ini.
+
+```bash
+# updatedb
+# locate php.ini
+# vim /etc/php/7.4/apache2/php.ini
 ```
+**Aqui está o arquivo original, antes da nossa configuração.**
+
+> file_uploads = On <br>
+max_execution_time = 30 <br>
+memory_limit = 128M <br>
+post_max_size = 8M <br>
+max_input_time = 60 <br>
+; max_input_vars = 1000 <br>
+
+**Aqui está o novo arquivo com nossa configuração.**
+
+> file_uploads = On <br>
+max_execution_time = 300 <br>
+memory_limit = 256M <br>
+post_max_size = 32M <br>
+max_input_time = 60 <br>
+max_input_vars = 4440 <br>
+
 
 
 
