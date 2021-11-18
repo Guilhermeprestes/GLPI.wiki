@@ -88,17 +88,15 @@ Crie um arquivo de configuração do Apache chamado `glpi.conf`
 ```
 Copie e cole as seguintes irformações
 
-<Directory /var/www/html/glpi>
-AllowOverride All
-</Directory>
-
-<Directory /var/www/html/glpi/config>
-Options -Indexes
-</Directory>
-
-<Directory /var/www/html/glpi/files>
-Options -Indexes
-</Directory>
+><Directory /var/www/html/glpi> <br>
+AllowOverride All <br>
+</Directory> <br>
+<Directory /var/www/html/glpi/config> <br>
+Options -Indexes <br>
+</Directory> <br>
+<Directory /var/www/html/glpi/files> <br>
+Options -Indexes <br>
+</Directory> <br>
 
 
 
